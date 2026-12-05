@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 102 134.8" role="img" aria-label="HC 1970 Bolevec">
+  <defs>
+    <clipPath id="hcbInner"><path d="M4.2 4.2H95.8V101.8L50 128L4.2 101.8Z"/></clipPath>
+    <path id="hcbArc" d="M6 62A68 68 0 0 1 94 62"/>
+  </defs>
+  <path d="M0 0H100V104.3L50 132.8L0 104.3Z" fill="#D1A81F"/>
+  <g clip-path="url(#hcbInner)">
+    <rect x="0" y="0" width="100" height="135" fill="#fff"/>
+    <rect x="0" y="0" width="50" height="135" fill="#399200"/>
+  </g>
+  <g fill="#D1A81F" font-family="'Bookman Old Style','URW Bookman','URW Bookman L',Bookman,Georgia,serif" font-weight="bold">
+    <text x="50" y="25.5" font-size="13" text-anchor="middle">HC 1970</text>
+    <text font-size="13.2" letter-spacing=".3"><textPath href="#hcbArc" startOffset="50%" text-anchor="middle">BOLEVEC</textPath></text>
+  </g>
+  <circle cx="50" cy="80.9" r="25.9" fill="#fff" stroke="#D1A81F" stroke-width="2"/>
+  <g fill="none" stroke="#D1A81F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38.8 64.6L61 93.4Q63.6 96.4 66 91.6"/>
+    <path d="M61.2 64.6L39 93.4Q36.4 96.4 34 91.6"/>
+  </g>
+  <circle cx="50" cy="99.6" r="2.8" fill="#D1A81F"/>
+</svg>
