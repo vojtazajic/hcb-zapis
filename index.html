@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b3d91">
+<title>HC Bolevec – zápis zápasu</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f6f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
+  .msg { max-width: 30rem; margin: 3rem auto; padding: 0 1.2rem; color: #333; line-height: 1.5; }
+  .msg a { color: #0b3d91; }
+</style>
+</head>
+<body>
+<!--
+  Přesměrovací stránka pro trenéry. Osobní kód je v části adresy za # (ta se na server
+  GitHub Pages neposílá). Stránka zobrazí webovou aplikaci Apps Script ve vloženém rámu,
+  takže odkaz z e-mailu na mobilu nepřevezme aplikace Disk Google.
+-->
+<div class="msg" id="msg">Načítám…</div>
+<iframe id="app" title="Zápis zápasu" allow="clipboard-write"></iframe>
+<script>
+  // Adresa nasazené webové aplikace (končí na /exec). Mění se jen při novém nasazení.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxwIzC0E8hu7NTx5wtSlbF_Yp0_-Z32g27roPY3jsX15pkJLYPFWv3U-KPHdKN89uGN/exec';
+
+  (function () {
+    var hash = location.hash.replace(/^#/, '');
+    var p = new URLSearchParams(hash || location.search.replace(/^\?/, ''));
+    var k = (p.get('k') || '').replace(/[^A-Za-z0-9]/g, '');
+    var z = (p.get('z') || '').replace(/[^A-Za-z0-9_-]/g, '');
+    var msg = document.getElementById('msg');
+    if (!k) {
+      msg.innerHTML = 'Odkaz je neúplný. Otevřete prosím celý odkaz z e-mailu od administrátora.';
+      return;
+    }
+    var url = APP_URL + '?k=' + encodeURIComponent(k) + (z ? '&z=' + encodeURIComponent(z) : '');
+    var frame = document.getElementById('app');
+    frame.onload = function () { frame.style.display = 'block'; msg.style.display = 'none'; };
+    frame.src = url;
+    // Záloha, kdyby se rám nenačetl: po 12 s nabídnout přímé otevření.
+    setTimeout(function () {
+      if (frame.style.display !== 'block') {
+        msg.innerHTML = 'Stránka se načítá déle než obvykle. <a href="' + url + '" target="_top">Otevřít přímo</a>';
+      }
+    }, 12000);
+  })();
+</script>
+</body>
+</html>
